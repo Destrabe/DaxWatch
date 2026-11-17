@@ -61,7 +61,7 @@ export default function RegisterPage() {
             className="object-contain"
           />
           <span className="text-4xl font-black tracking-tight text-white">
-            Dax<span style={{ color: "#61c4a5" }}>Watch</span>
+            Dax<span className="text-[#61c4a5]">Watch</span>
           </span>
         </div>
 
