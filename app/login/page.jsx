@@ -6,9 +6,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 import LoginButton from "@/components/LoginButton";
+import { useAuthAction } from "@/hooks/useAuthAction";
 
 export default function LoginPage() {
-  const { user, loading } = useAuth();
+  const { user, loginWithGoogle, loginWithGithub, loginWithTwitter, loading } =
+    useAuth();
+  const { error, executeAuth } = useAuthAction();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -16,12 +19,26 @@ export default function LoginPage() {
 
   const socialOptions = useMemo(
     () => [
-      { id: "google", provider: "Google", icon: "icon-google" },
-      { id: "github", provider: "GitHub", icon: "icon-github" },
-      { id: "apple", provider: "Apple", icon: "icon-apple" },
-      { id: "microsoft", provider: "Microsoft", icon: "icon-microsoft" },
+      {
+        id: "google",
+        provider: "Google",
+        icon: "icon-google",
+        onClick: () => executeAuth(loginWithGoogle, "Google"),
+      },
+      {
+        id: "github",
+        provider: "GitHub",
+        icon: "icon-github",
+        onClick: () => executeAuth(loginWithGithub, "GitHub"),
+      },
+      {
+        id: "twitter",
+        provider: "Twitter",
+        icon: "icon-twitter",
+        onClick: () => executeAuth(loginWithTwitter, "Twitter"),
+      },
     ],
-    [],
+    [loginWithGoogle, loginWithGithub, loginWithTwitter, executeAuth],
   );
 
   const handleEmailLogin = (e) => {
@@ -62,6 +79,12 @@ export default function LoginPage() {
           </div>
           <p className="text-gray-400 text-sm">Bienvenido de nuevo</p>
         </div>
+
+        {error && (
+          <div className="mb-6 p-3 bg-red-500/10 border border-red-500/50 rounded-lg text-red-500 text-sm font-medium text-center">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleEmailLogin} className="space-y-5">
           <div>
@@ -145,6 +168,7 @@ export default function LoginPage() {
               key={option.id}
               provider={option.provider}
               icon={option.icon}
+              onClick={option.onClick}
             />
           ))}
         </div>

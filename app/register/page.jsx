@@ -9,7 +9,8 @@ import RegisterButton from "@/components/RegisterButton";
 import { useAuthAction } from "@/hooks/useAuthAction";
 
 export default function RegisterPage() {
-  const { user, loginWithGoogle, loginWithGithub, loading } = useAuth();
+  const { user, loginWithGoogle, loginWithGithub, loginWithTwitter, loading } =
+    useAuth();
   const router = useRouter();
   const { error, executeAuth } = useAuthAction();
 
@@ -28,10 +29,14 @@ export default function RegisterPage() {
         icon: "icon-github",
         onClick: () => executeAuth(loginWithGithub, "GitHub"),
       },
-      { id: "apple", provider: "Apple", icon: "icon-apple" },
-      { id: "microsoft", provider: "Microsoft", icon: "icon-microsoft" },
+      {
+        id: "twitter",
+        provider: "Twitter",
+        icon: "icon-twitter",
+        onClick: () => executeAuth(loginWithTwitter, "Twitter"),
+      },
     ],
-    [loginWithGoogle, loginWithGithub, executeAuth],
+    [loginWithGoogle, loginWithGithub, loginWithTwitter, executeAuth],
   );
 
   useEffect(() => {

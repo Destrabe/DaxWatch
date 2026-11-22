@@ -6,6 +6,7 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   GithubAuthProvider,
+  TwitterAuthProvider,
   signOut,
 } from "firebase/auth";
 import { auth } from "../firebase/firebase";
@@ -41,6 +42,11 @@ export function AuthProvider({ children }) {
     return await signInWithPopup(auth, provider);
   };
 
+  const loginWithTwitter = async () => {
+    const provider = new TwitterAuthProvider();
+    return await signInWithPopup(auth, provider);
+  };
+
   const logout = async () => {
     await signOut(auth);
   };
@@ -52,6 +58,7 @@ export function AuthProvider({ children }) {
         loading,
         loginWithGoogle,
         loginWithGithub,
+        loginWithTwitter,
         logout,
       }}
     >
