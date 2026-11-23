@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import SocialAuthButton from "@/components/SocialAuthButton";
 import { useSocialProviders } from "@/hooks/useSocialProviders";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import FormInput from "@/components/FormInput";
 
 export default function LoginPage() {
   const { user, loading } = useAuth();
@@ -46,47 +47,23 @@ export default function LoginPage() {
         )}
 
         <form onSubmit={handleEmailLogin} className="space-y-5">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
-              Correo Electrónico
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-gray-500 shrink-0">
-                  <use href="/sprite.svg#icon-email" />
-                </svg>
-              </div>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Ingresa tu correo"
-                className="w-full pl-10 pr-4 py-2.5 bg-[#2b2b2b] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#61c4a5] focus:ring-1 focus:ring-[#61c4a5] transition-colors"
-              />
-            </div>
-          </div>
+          <FormInput
+            label="Correo Electrónico"
+            icon="icon-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Ingresa tu correo"
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">
-              Contraseña
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg className="h-5 w-5 text-gray-500 shrink-0">
-                  <use href="/sprite.svg#icon-lock" />
-                </svg>
-              </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Ingresa tu contraseña"
-                className="w-full pl-10 pr-4 py-2.5 bg-[#2b2b2b] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#61c4a5] focus:ring-1 focus:ring-[#61c4a5] transition-colors"
-              />
-            </div>
-          </div>
+          <FormInput
+            label="Contraseña"
+            icon="icon-lock"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Ingresa tu contraseña"
+          />
 
           <div className="flex items-center justify-between text-sm">
             <label className="flex items-center gap-2 cursor-pointer">
