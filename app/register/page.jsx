@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useAuth } from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
-import Image from "next/image";
-import RegisterButton from "@/components/RegisterButton";
+import BrandLogo from "@/components/BrandLogo";
+import SocialAuthButton from "@/components/SocialAuthButton";
 import { useAuthAction } from "@/hooks/useAuthAction";
 
 export default function RegisterPage() {
@@ -56,18 +56,8 @@ export default function RegisterPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#121212] text-white p-4">
       <div className="bg-[#1E1E1E] p-8 rounded-xl shadow-2xl w-full max-w-md text-center border border-gray-800">
-        <div className="flex items-center justify-center gap-4 mb-6 select-none">
-          <Image
-            src="/logo.webp"
-            alt="DaxWatch Logo"
-            width={72}
-            height={72}
-            priority
-            className="object-contain"
-          />
-          <span className="text-4xl font-black tracking-tight text-white">
-            Dax<span className="text-[#61c4a5]">Watch</span>
-          </span>
+        <div className="flex justify-center mb-6">
+          <BrandLogo size="lg" />
         </div>
 
         <p className="text-gray-400 mb-6 text-sm">
@@ -82,8 +72,9 @@ export default function RegisterPage() {
 
         <div className="flex flex-col gap-3 w-full max-w-sm mx-auto mt-2">
           {authOptions.map((option) => (
-            <RegisterButton
+            <SocialAuthButton
               key={option.id}
+              variant="full"
               provider={option.provider}
               icon={option.icon}
               onClick={option.onClick}

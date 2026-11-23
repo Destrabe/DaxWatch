@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useAuth } from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
 import { useEffect, useState, useMemo } from "react";
-import Image from "next/image";
-import LoginButton from "@/components/LoginButton";
+import SocialAuthButton from "@/components/SocialAuthButton";
 import { useAuthAction } from "@/hooks/useAuthAction";
 
 export default function LoginPage() {
@@ -64,18 +64,8 @@ export default function LoginPage() {
     <main className="min-h-screen flex items-center justify-center bg-[#121212] text-white p-4">
       <div className="bg-[#1E1E1E] p-8 rounded-xl shadow-2xl w-full max-w-md border border-gray-800">
         <div className="flex flex-col items-center justify-center mb-8 select-none">
-          <div className="flex items-center gap-3 mb-2">
-            <Image
-              src="/logo.webp"
-              alt="DaxWatch Logo"
-              width={48}
-              height={48}
-              priority
-              className="object-contain"
-            />
-            <span className="text-3xl font-black tracking-tight text-white">
-              Dax<span style={{ color: "#61c4a5" }}>Watch</span>
-            </span>
+          <div className="flex justify-center mb-6">
+            <BrandLogo size="lg" />
           </div>
           <p className="text-gray-400 text-sm">Bienvenido de nuevo</p>
         </div>
@@ -164,8 +154,9 @@ export default function LoginPage() {
 
         <div className="mt-6 flex items-center justify-center gap-4">
           {socialOptions.map((option) => (
-            <LoginButton
+            <SocialAuthButton
               key={option.id}
+              variant="circle"
               provider={option.provider}
               icon={option.icon}
               onClick={option.onClick}

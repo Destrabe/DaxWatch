@@ -1,4 +1,4 @@
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 
 export default function DashboardLayout({ children }) {
@@ -6,20 +6,8 @@ export default function DashboardLayout({ children }) {
     <div className="min-h-screen bg-[#121212] text-white flex">
       <aside className="w-64 bg-[#1E1E1E] border-r border-gray-800 p-6 flex-col justify-between hidden md:flex">
         <div>
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-3 mb-10 select-none"
-          >
-            <Image
-              src="/logo.webp"
-              alt="DaxWatch"
-              width={40}
-              height={40}
-              className="object-contain"
-            />
-            <span className="text-2xl font-black tracking-tight text-white">
-              Dax<span style={{ color: "#61c4a5" }}>Watch</span>
-            </span>
+          <Link href="/dashboard" className="block mb-10">
+            <BrandLogo size="base" />
           </Link>
 
           <nav className="space-y-2 text-gray-400 font-medium">
