@@ -1,7 +1,26 @@
-import BrandLogo from "@/components/BrandLogo";
+"use client";
+
 import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import BrandLogo from "@/components/BrandLogo";
+import FullScreenLoader from "@/components/FullScreenLoader";
 
 export default function DashboardLayout({ children }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return <FullScreenLoader />;
+  }
+
   return (
     <div className="min-h-screen bg-[#121212] text-white flex">
       <aside className="w-64 bg-[#1E1E1E] border-r border-gray-800 p-6 flex-col justify-between hidden md:flex">
@@ -37,14 +56,22 @@ export default function DashboardLayout({ children }) {
 
         <div className="border-t border-gray-800 pt-4">
           <div className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-full bg-[#61c4a5] flex items-center justify-center text-black font-bold">
-              U
-            </div>
+            {user.photoURL ? (
+              <img
+                src={user.photoURL}
+                alt={user.displayName || "Usuario"}
+                className="w-10 h-10 rounded-full object-cover"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-full bg-[#61c4a5] flex items-center justify-center text-black font-bold">
+                {(user.displayName || user.email || "U")[0].toUpperCase()}
+              </div>
+            )}
             <div className="overflow-hidden">
               <p className="text-sm font-bold text-white truncate">
-                Usuario Invitado
+                {user.displayName || "Usuario"}
               </p>
-              <p className="text-xs text-gray-500 truncate">modo@prueba.com</p>
+              <p className="text-xs text-gray-500 truncate">{user.email}</p>
             </div>
           </div>
         </div>

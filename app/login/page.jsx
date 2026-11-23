@@ -7,6 +7,7 @@ import BrandLogo from "@/components/BrandLogo";
 import { useEffect, useState } from "react";
 import SocialAuthButton from "@/components/SocialAuthButton";
 import { useSocialProviders } from "@/hooks/useSocialProviders";
+import FullScreenLoader from "@/components/FullScreenLoader";
 
 export default function LoginPage() {
   const { user, loading } = useAuth();
@@ -26,13 +27,7 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#121212] text-white">
-        Cargando...
-      </div>
-    );
-  }
+  if (loading) return <FullScreenLoader />;
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#121212] text-white p-4">
