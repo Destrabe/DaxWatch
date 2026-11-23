@@ -4,42 +4,16 @@ import Link from "next/link";
 import { useAuth } from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
 import BrandLogo from "@/components/BrandLogo";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import SocialAuthButton from "@/components/SocialAuthButton";
-import { useAuthAction } from "@/hooks/useAuthAction";
+import { useSocialProviders } from "@/hooks/useSocialProviders";
 
 export default function LoginPage() {
-  const { user, loginWithGoogle, loginWithGithub, loginWithTwitter, loading } =
-    useAuth();
-  const { error, executeAuth } = useAuthAction();
+  const { user, loading } = useAuth();
+  const { providers, error } = useSocialProviders({ includeMail: false });
   const router = useRouter();
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const socialOptions = useMemo(
-    () => [
-      {
-        id: "google",
-        provider: "Google",
-        icon: "icon-google",
-        onClick: () => executeAuth(loginWithGoogle, "Google"),
-      },
-      {
-        id: "github",
-        provider: "GitHub",
-        icon: "icon-github",
-        onClick: () => executeAuth(loginWithGithub, "GitHub"),
-      },
-      {
-        id: "twitter",
-        provider: "Twitter",
-        icon: "icon-twitter",
-        onClick: () => executeAuth(loginWithTwitter, "Twitter"),
-      },
-    ],
-    [loginWithGoogle, loginWithGithub, loginWithTwitter, executeAuth],
-  );
 
   const handleEmailLogin = (e) => {
     e.preventDefault();
@@ -153,7 +127,7 @@ export default function LoginPage() {
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-4">
-          {socialOptions.map((option) => (
+          {providers.map((option) => (
             <SocialAuthButton
               key={option.id}
               variant="circle"

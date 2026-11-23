@@ -3,41 +3,15 @@
 import Link from "next/link";
 import { useAuth } from "../../context/AuthContext";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import SocialAuthButton from "@/components/SocialAuthButton";
-import { useAuthAction } from "@/hooks/useAuthAction";
+import { useSocialProviders } from "@/hooks/useSocialProviders";
 
 export default function RegisterPage() {
-  const { user, loginWithGoogle, loginWithGithub, loginWithTwitter, loading } =
-    useAuth();
+  const { user, loading } = useAuth();
+  const { providers, error } = useSocialProviders({ includeMail: true });
   const router = useRouter();
-  const { error, executeAuth } = useAuthAction();
-
-  const authOptions = useMemo(
-    () => [
-      { id: "mail", provider: "Correo", icon: "icon-mail" },
-      {
-        id: "google",
-        provider: "Google",
-        icon: "icon-google",
-        onClick: () => executeAuth(loginWithGoogle, "Google"),
-      },
-      {
-        id: "github",
-        provider: "GitHub",
-        icon: "icon-github",
-        onClick: () => executeAuth(loginWithGithub, "GitHub"),
-      },
-      {
-        id: "twitter",
-        provider: "Twitter",
-        icon: "icon-twitter",
-        onClick: () => executeAuth(loginWithTwitter, "Twitter"),
-      },
-    ],
-    [loginWithGoogle, loginWithGithub, loginWithTwitter, executeAuth],
-  );
 
   useEffect(() => {
     if (user) {
@@ -71,7 +45,7 @@ export default function RegisterPage() {
         )}
 
         <div className="flex flex-col gap-3 w-full max-w-sm mx-auto mt-2">
-          {authOptions.map((option) => (
+          {providers.map((option) => (
             <SocialAuthButton
               key={option.id}
               variant="full"
