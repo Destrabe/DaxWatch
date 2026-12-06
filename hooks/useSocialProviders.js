@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useAuthAction } from "@/hooks/useAuthAction";
+import { useAuthAction } from "./useAuthAction";
 
 export function useSocialProviders({ includeMail = false } = {}) {
   const { loginWithGoogle, loginWithGithub, loginWithTwitter } = useAuth();
@@ -41,5 +41,5 @@ export function useSocialProviders({ includeMail = false } = {}) {
     includeMail,
   ]);
 
-  return { providers, error, setError, isProcessing };
+  return { providers, error, setError, isProcessing, executeAuth };
 }
